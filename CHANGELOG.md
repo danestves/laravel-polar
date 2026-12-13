@@ -2,6 +2,29 @@
 
 All notable changes to `laravel-polar` will be documented in this file.
 
+## v3.5.0 - 2026-12-13
+
+### Added
+
+- **Confirm a checkout before its webhooks arrive.** `$user->syncCheckout($checkoutId)` fetches the checkout's subscription and orders on the success redirect and saves them locally, so `subscribed()` passes right away. Records are only saved when their Polar customer points back to the calling user. Also adds `LaravelPolar::getCheckoutSession()`. Closes #54. (#103)
+- **Polar API 2026-10 fields.** `units` on checkouts, orders and subscriptions, `metered_tiers` and `unit_based` prices, `member` / `memberId` on license keys, `apiVersion` on every webhook payload and endpoint, and the `SubscriptionStatus::TrialEnded`, `RefundReason::TaxRefund` / `VatReverseChargeCorrection`, `WebhookEventType::DisputeCreated` / `DisputeUpdated` and `WebhookFormat::Mcp` cases. (#102)
+
+### Changed
+
+- **API version `2026-10`.** Requests send `Polar-Version: 2026-10`. Polar removes `2026-04` in the first week of January 2027. `createWebhook()` pins new endpoints to the same version unless you pass `api_version`. (#102)
+- Data classes are generated from Polar's versioned spec. Breaking shape changes: webhook payload classes require `apiVersion`, `BenefitDiscordCreateProperties::$guildToken` is now `$guildId`, `BenefitPublic` is an abstract base with a string `type`, and a few organization fields are removed. (#102)
+- `polar:sync` and `syncCheckout()` share one upsert path, which now respects custom order and subscription models. (#103)
+
+### Fixed
+
+- **Webhook signatures from new endpoints.** Endpoints whose secret Polar generated since September 8, 2026 sign per Standard Webhooks, and their deliveries were rejected. Both of Polar's schemes are now accepted. (#102)
+- `Subscription::removeDiscount()` sends only `discount_id: null` instead of clearing other fields. (#102)
+- `composer generate-data` no longer deletes hand-written data classes. (#102)
+
+### Upgrading
+
+Move your webhook endpoints to API version `2026-10`, and drop any `POLAR_API_VERSION=2026-04` override. See [docs/migration-v3.4-to-v3.5.md](docs/migration-v3.4-to-v3.5.md).
+
 ## v3.4.0 - 2026-11-09
 
 ### Added
@@ -505,7 +528,7 @@ See [`docs/migration-v2.2-to-v2.3.md`](https://github.com/danestves/laravel-pola
 
 ### What's Changed
 
-* chore(deps): bump dependabot/fetch-metadata from 2.4.0 to 2.5.0 by @dependabot[bot] in https://github.com/danestves/laravel-polar/pull/57
+* chore(deps): bump dependabot/fetch-metadata from 2.4.0 to 2.5.0 by @dependabot\[bot\] in https://github.com/danestves/laravel-polar/pull/57
 * Update standard-webhooks dependency to stable version by @heyjorgedev in https://github.com/danestves/laravel-polar/pull/56
 
 ### New Contributors
@@ -717,16 +740,16 @@ For detailed migration instructions, please see our comprehensive [Migration Gui
 
 #### Quick Migration Checklist
 
-- [ ] Verify PHP 8.3+ is installed
-- [ ] Confirm Laravel 11.x or 12.x
-- [ ] Update `composer.json` to require `^2.0`
-- [ ] Run `composer update`
-- [ ] Republish configuration files
-- [ ] Run database migrations
-- [ ] Test checkout flow
-- [ ] Test subscription management
-- [ ] Test webhook handling
-- [ ] Review and update any custom code
+- \[ \] Verify PHP 8.3+ is installed
+- \[ \] Confirm Laravel 11.x or 12.x
+- \[ \] Update `composer.json` to require `^2.0`
+- \[ \] Run `composer update`
+- \[ \] Republish configuration files
+- \[ \] Run database migrations
+- \[ \] Test checkout flow
+- \[ \] Test subscription management
+- \[ \] Test webhook handling
+- \[ \] Review and update any custom code
 
 ### 🐛 Bug Fixes
 
@@ -786,7 +809,7 @@ If you encounter any issues during migration:
 
 ### What's Changed
 
-* chore(deps): bump aglipanci/laravel-pint-action from 2.5 to 2.6 by @dependabot[bot] in https://github.com/danestves/laravel-polar/pull/40
+* chore(deps): bump aglipanci/laravel-pint-action from 2.5 to 2.6 by @dependabot\[bot\] in https://github.com/danestves/laravel-polar/pull/40
 
 **Full Changelog**: https://github.com/danestves/laravel-polar/compare/v.1.2.4...v1.2.4
 
