@@ -16,6 +16,7 @@ class CustomerPortalSubscriptionSettings extends PolarData
     public function __construct(
         public readonly bool $updateSeats,
         public readonly bool $updatePlan,
+        public readonly ?bool $updateUnits = null,
         public readonly ?bool $pause = null,
     ) {}
 }

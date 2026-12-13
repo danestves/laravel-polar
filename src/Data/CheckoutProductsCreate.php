@@ -90,6 +90,18 @@ class CheckoutProductsCreate extends PolarData
          */
         public readonly ?int $maxSeats = null,
         /**
+         * Predefined number of units (works with unit-based pricing only)
+         */
+        public readonly ?int $units = null,
+        /**
+         * Minimum number of units (works with unit-based pricing only)
+         */
+        public readonly ?int $minUnits = null,
+        /**
+         * Maximum number of units (works with unit-based pricing only)
+         */
+        public readonly ?int $maxUnits = null,
+        /**
          * Whether to enable the trial period for the checkout session. If `false`, the trial period
          * will be disabled, even if the selected product has a trial configured.
          */

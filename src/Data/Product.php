@@ -89,6 +89,11 @@ class Product extends PolarData
          */
         public readonly array $metadata,
         /**
+         * Whether the product can be permanently deleted. Products referenced by an order,
+         * subscription, trial or discount cannot be deleted.
+         */
+        public readonly bool $isDeletable,
+        /**
          * List of prices for this product.
          *
          * @var list<LegacyRecurringProductPrice|ProductPrice>

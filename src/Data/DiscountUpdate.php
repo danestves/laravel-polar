@@ -14,9 +14,6 @@ use Danestves\LaravelPolar\Support\PolarData;
 use Spatie\LaravelData\Attributes\MapName;
 use Spatie\LaravelData\Mappers\SnakeCaseMapper;
 
-/**
- * Schema to update a discount.
- */
 #[MapName(SnakeCaseMapper::class)]
 class DiscountUpdate extends PolarData
 {
@@ -63,8 +60,6 @@ class DiscountUpdate extends PolarData
         public readonly ?DiscountDuration $duration = null,
         public readonly ?int $durationInMonths = null,
         public readonly ?DiscountType $type = null,
-        public readonly ?int $amount = null,
-        public readonly ?PresentmentCurrency $currency = null,
         /**
          * @var array<string, mixed>|null
          */
@@ -74,5 +69,7 @@ class DiscountUpdate extends PolarData
          * @var list<string>|null
          */
         public readonly ?array $products = null,
+        public readonly ?int $amount = null,
+        public readonly ?PresentmentCurrency $currency = null,
     ) {}
 }

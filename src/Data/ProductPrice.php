@@ -68,8 +68,10 @@ abstract class ProductPrice extends PolarData implements PropertyMorphableData
         return match ($properties['amountType']) {
             'custom' => ProductPriceCustom::class,
             'fixed' => ProductPriceFixed::class,
+            'metered_tiers' => ProductPriceMeteredTiers::class,
             'metered_unit' => ProductPriceMeteredUnit::class,
             'seat_based' => ProductPriceSeatBased::class,
+            'unit_based' => ProductPriceUnitBased::class,
             default => null,
         };
     }

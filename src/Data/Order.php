@@ -94,6 +94,10 @@ class Order extends PolarData
          * endpoint.
          */
         public readonly ?string $receiptNumber,
+        /**
+         * Number of units purchased (for unit-based pricing).
+         */
+        public readonly ?int $units,
         public readonly string $customerId,
         public readonly ?string $productId,
         public readonly ?string $discountId,

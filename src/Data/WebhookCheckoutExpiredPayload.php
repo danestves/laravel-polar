@@ -24,6 +24,7 @@ class WebhookCheckoutExpiredPayload extends PolarData
 {
     public function __construct(
         public readonly CarbonImmutable $timestamp,
+        public readonly string $apiVersion,
         public readonly Checkout $data,
         public readonly string $type = 'checkout.expired',
     ) {}

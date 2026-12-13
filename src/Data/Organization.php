@@ -121,11 +121,6 @@ class Organization extends PolarData
          */
         public readonly array $embedHosts,
         /**
-         * Whether an embedding page's origin must match `embed_hosts`. Organizations that have not
-         * configured a list yet embed unchecked until the allowlist is enforced for everyone.
-         */
-        public readonly bool $embedHostsEnforced,
-        /**
          * ID of the transactions account.
          */
         public readonly ?string $accountId,

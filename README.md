@@ -212,9 +212,9 @@ $subscription->currentPeriodEnd;   // Carbon\CarbonImmutable
 $subscription->customer->email;    // nested objects are typed too
 ```
 
-These classes are generated from [Polar's published OpenAPI document](https://docs.polar.sh/openapi.json) and committed to the repository, so they always match the documented API. The package pins the API version it was generated against (`2026-04`) and sends it on every request, so a change to Polar's default cannot silently reshape your responses.
+These classes are generated from [Polar's versioned OpenAPI document](https://polar.sh/docs/openapi/2026-10.openapi.json) and committed to the repository, so they always match the documented API. The package pins the API version it was generated against (`2026-10`) and sends it on every request, so a change to Polar's default cannot silently reshape your responses. `LaravelPolar::createWebhook()` pins new webhook endpoints to the same version unless you pass `api_version`.
 
-When Polar ships API changes, regenerate with:
+To move to a new Polar API version, bump `PolarClient::API_VERSION` and regenerate:
 
 ```bash
 composer generate-data
@@ -305,6 +305,8 @@ Configure the webhook for the following events that this package supports:
 ```bash
 POLAR_WEBHOOK_SECRET="<your_webhook_secret>"
 ```
+
+Paste the `whsec_…` secret as shown in Polar. The package verifies both of Polar's signing schemes: Standard Webhooks for secrets generated since September 8, 2026, and the earlier scheme for older endpoints.
 
 ### Billable Trait
 

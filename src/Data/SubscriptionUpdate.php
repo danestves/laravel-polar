@@ -7,6 +7,6 @@ declare(strict_types=1);
 namespace Danestves\LaravelPolar\Data;
 
 /**
- * Union of: SubscriptionUpdateBase, SubscriptionUpdateSeats, SubscriptionUpdateBillingPeriod, SubscriptionCancel, SubscriptionRevoke, SubscriptionPause, SubscriptionResume, SubscriptionUpdateClear
+ * Union of: SubscriptionUpdateBase, SubscriptionUpdateSeats, SubscriptionUpdateUnits, SubscriptionUpdateBillingPeriod, SubscriptionCancel, SubscriptionRevoke, SubscriptionPause, SubscriptionResume, SubscriptionUpdateClear
  */
 interface SubscriptionUpdate {}

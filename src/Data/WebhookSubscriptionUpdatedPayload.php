@@ -27,6 +27,7 @@ class WebhookSubscriptionUpdatedPayload extends PolarData
 {
     public function __construct(
         public readonly CarbonImmutable $timestamp,
+        public readonly string $apiVersion,
         public readonly Subscription $data,
         public readonly string $type = 'subscription.updated',
     ) {}

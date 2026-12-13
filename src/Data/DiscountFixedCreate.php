@@ -13,9 +13,6 @@ use Danestves\LaravelPolar\Support\PolarData;
 use Spatie\LaravelData\Attributes\MapName;
 use Spatie\LaravelData\Mappers\SnakeCaseMapper;
 
-/**
- * Schema to create a fixed amount discount.
- */
 #[MapName(SnakeCaseMapper::class)]
 class DiscountFixedCreate extends PolarData implements DiscountCreate
 {
@@ -86,11 +83,11 @@ class DiscountFixedCreate extends PolarData implements DiscountCreate
          * For example, to apply the discount for 2 years, set this to 24.
          */
         public readonly ?int $durationInMonths = null,
-        public readonly ?int $amount = null,
-        public readonly ?PresentmentCurrency $currency = null,
         /**
          * @var array<string, mixed>|null
          */
         public readonly ?array $amounts = null,
+        public readonly ?int $amount = null,
+        public readonly ?PresentmentCurrency $currency = null,
     ) {}
 }

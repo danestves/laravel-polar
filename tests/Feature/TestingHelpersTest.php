@@ -34,7 +34,7 @@ it('signs a fake webhook with the configured secret', function () {
     $verifier = new Webhook(base64_encode('whsec_test_secret'));
 
     expect($verifier->verify($webhook['body'], $webhook['headers']))
-        ->toBe(['type' => 'subscription.created', 'data' => ['id' => 'sub_123'], 'timestamp' => $webhook['payload']['timestamp']]);
+        ->toBe($webhook['payload']);
 });
 
 it('posts a fake webhook through the package route', function () {

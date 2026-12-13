@@ -19,10 +19,6 @@ class OrganizationFeatureSettings extends PolarData
          */
         public readonly ?bool $issueFundingEnabled = null,
         /**
-         * If this organization has seat-based pricing enabled
-         */
-        public readonly ?bool $seatBasedPricingEnabled = null,
-        /**
          * If this organization has Wallets enabled
          */
         public readonly ?bool $walletsEnabled = null,
@@ -49,6 +45,11 @@ class OrganizationFeatureSettings extends PolarData
          * against a saved payment method).
          */
         public readonly ?bool $offSessionChargesEnabled = null,
+        /**
+         * If this organization can set a separate meter cycle on recurring products (a meter interval
+         * independent of the billing interval).
+         */
+        public readonly ?bool $meterCyclingEnabled = null,
         /**
          * Enables the slack shared channel benefit
          */

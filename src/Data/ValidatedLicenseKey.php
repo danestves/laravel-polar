@@ -32,6 +32,15 @@ class ValidatedLicenseKey extends PolarData
         public readonly string $customerId,
         public readonly LicenseKeyCustomer $customer,
         /**
+         * The ID of the seat member holding this key, if any.
+         */
+        public readonly ?string $memberId,
+        /**
+         * The seat member holding this key. Set for keys granted through a seat-based product; `null`
+         * for keys granted to the customer directly.
+         */
+        public readonly ?LicenseKeyMember $member,
+        /**
          * The benefit ID.
          */
         public readonly string $benefitId,

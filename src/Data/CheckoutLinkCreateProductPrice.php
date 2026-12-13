@@ -77,6 +77,13 @@ class CheckoutLinkCreateProductPrice extends PolarData implements CheckoutLinkCr
          */
         public readonly ?int $seats = null,
         /**
+         * Preconfigured number of units for unit-based pricing. When set, checkout sessions created
+         * from this link are locked to this number of units and the customer won't be able to change
+         * it. All products on the link must use unit-based pricing and allow this number of units. If
+         * the products no longer accommodate this value when the link is opened, it'll be ignored.
+         */
+        public readonly ?int $units = null,
+        /**
          * URL where the customer will be redirected after a successful payment.You can add the
          * `checkout_id={CHECKOUT_ID}` query parameter to retrieve the checkout session id.
          */

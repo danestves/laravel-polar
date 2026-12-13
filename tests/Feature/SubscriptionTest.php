@@ -199,8 +199,7 @@ it('removes a discount by sending an explicit null', function () {
     ])->removeDiscount();
 
     // Polar reads an omitted key as "leave alone", so clearing requires the null to survive.
-    Http::assertSent(fn($request) => array_key_exists('discount_id', $request->data())
-        && $request['discount_id'] === null);
+    Http::assertSent(fn($request) => $request->data() === ['discount_id' => null]);
 });
 
 it('swaps the subscription onto another product', function () {

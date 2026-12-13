@@ -424,14 +424,16 @@ class Subscription extends Model // @phpstan-ignore-line propertyTag.trait - Bil
     public function removeDiscount(): self
     {
         // Polar reads an absent key as "leave alone" and an explicit null as "clear", so this
-        // one update has to keep its nulls.
-        return $this->updateAndSync(new Data\SubscriptionUpdateBase(discountId: null), keepNulls: true);
+        // one update keeps its nulls. Send only the key: the DTO's other nulls would be rejected.
+        return $this->updateAndSync(['discount_id' => null], keepNulls: true);
     }
 
     /**
      * Update the subscription on Polar and sync the local record from the response.
+     *
+     * @param  Data\SubscriptionUpdate|array<string, mixed>  $request
      */
-    private function updateAndSync(Data\SubscriptionUpdate $request, bool $keepNulls = false): self
+    private function updateAndSync(Data\SubscriptionUpdate|array $request, bool $keepNulls = false): self
     {
         $this->syncFromResource(LaravelPolar::updateSubscription(
             subscriptionId: $this->polar_id,

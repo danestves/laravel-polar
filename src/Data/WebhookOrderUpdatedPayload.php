@@ -26,6 +26,7 @@ class WebhookOrderUpdatedPayload extends PolarData
 {
     public function __construct(
         public readonly CarbonImmutable $timestamp,
+        public readonly string $apiVersion,
         public readonly Order $data,
         public readonly string $type = 'order.updated',
     ) {}

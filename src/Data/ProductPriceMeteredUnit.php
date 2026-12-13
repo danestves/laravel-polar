@@ -16,11 +16,6 @@ use Spatie\LaravelData\Mappers\SnakeCaseMapper;
 class ProductPriceMeteredUnit extends ProductPrice
 {
     /**
-     * The price per unit in cents.
-     */
-    public string $unitAmount;
-
-    /**
      * The maximum amount in cents that can be charged, regardless of the number of units consumed.
      */
     public ?int $capAmount;
@@ -34,4 +29,9 @@ class ProductPriceMeteredUnit extends ProductPrice
      * The meter associated to the price.
      */
     public ProductPriceMeter $meter;
+
+    /**
+     * The price per unit in cents.
+     */
+    public string $unitAmount;
 }

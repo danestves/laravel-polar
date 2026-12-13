@@ -43,5 +43,10 @@ class PendingSubscriptionUpdate extends PolarData
          * changed.
          */
         public readonly ?int $seats,
+        /**
+         * Number of units to apply to the subscription. If `null`, the number of units won't be
+         * changed.
+         */
+        public readonly ?int $units,
     ) {}
 }

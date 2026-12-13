@@ -50,5 +50,13 @@ class OrderItemSchema extends PolarData
          * Associated price ID, if any.
          */
         public readonly ?string $productPriceId,
+        /**
+         * Start of the period covered by this line item, if any.
+         */
+        public readonly ?CarbonImmutable $startTimestamp,
+        /**
+         * End of the period covered by this line item, if any.
+         */
+        public readonly ?CarbonImmutable $endTimestamp,
     ) {}
 }

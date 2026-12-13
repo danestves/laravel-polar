@@ -16,4 +16,5 @@ enum SubscriptionStatus: string
     case Canceled = 'canceled';
     case Unpaid = 'unpaid';
     case Paused = 'paused';
+    case TrialEnded = 'trial_ended';
 }
