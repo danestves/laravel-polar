@@ -46,6 +46,16 @@ class LaravelPolar
         return Data\Checkout::from(self::client()->post('/v1/checkouts/', $request));
     }
 
+    /**
+     * Get a checkout session by ID.
+     *
+     * @throws PolarApiError
+     */
+    public static function getCheckoutSession(string $checkoutId): Data\Checkout
+    {
+        return Data\Checkout::from(self::client()->get('/v1/checkouts/' . rawurlencode($checkoutId)));
+    }
+
     // -- subscriptions ------------------------------------------------------
 
     /**
