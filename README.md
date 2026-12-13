@@ -528,6 +528,19 @@ $request->user()->checkout('variant-id')
     ->withSuccessUrl(url('/success?checkout_id={CHECKOUT_ID}'));
 ```
 
+Call `syncCheckout()` on the success route to save the subscription and order right away. This lets `subscribed()` recognize an active subscription before the webhooks arrive. It returns `true` when a record for the signed-in user was saved, and ignores records that belong to anyone else. Webhooks remain the source of truth.
+
+```php
+use Illuminate\Http\Request;
+
+Route::get('/success', function (Request $request) {
+    $request->validate(['checkout_id' => ['required', 'uuid']]);
+    $request->user()->syncCheckout($request->query('checkout_id'));
+
+    return redirect('/dashboard');
+})->middleware('auth');
+```
+
 ### Custom metadata and customer metadata
 
 You can add custom metadata to the checkout session using the `withMetadata` method:

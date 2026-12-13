@@ -3,10 +3,14 @@
 namespace Danestves\LaravelPolar\Concerns;
 
 use Danestves\LaravelPolar\Checkout;
-use Illuminate\Support\Facades\Log;
 use Danestves\LaravelPolar\Data\AddressInput;
 use Danestves\LaravelPolar\Enums\CountryAlpha2;
 use Danestves\LaravelPolar\Enums\PresentmentCurrency;
+use Danestves\LaravelPolar\Exceptions\PolarApiError;
+use Danestves\LaravelPolar\LaravelPolar;
+use Danestves\LaravelPolar\Support\PolarRecords;
+use Illuminate\Database\ClassMorphViolationException;
+use Illuminate\Support\Facades\Log;
 
 trait ManagesCheckouts // @phpstan-ignore-line trait.unused - ManagesCheckouts is used in Billable trait
 {
@@ -92,6 +96,54 @@ trait ManagesCheckouts // @phpstan-ignore-line trait.unused - ManagesCheckouts i
         }
 
         return $checkout;
+    }
+
+    /**
+     * Sync the checkout's subscription and orders that belong to this billable.
+     *
+     * Returns whether any record was synced. The checkout itself is not returned because the
+     * id usually comes from the query string and may belong to another customer.
+     *
+     * @throws PolarApiError
+     */
+    public function syncCheckout(string $checkoutId): bool
+    {
+        $checkout = LaravelPolar::getCheckoutSession($checkoutId);
+        $synced = false;
+
+        if ($checkout->subscriptionId !== null) {
+            $subscription = LaravelPolar::getSubscription($checkout->subscriptionId);
+
+            if ($this->ownsCheckoutRecord($subscription->customer->metadata)) {
+                PolarRecords::syncSubscription($subscription, $this);
+                $synced = true;
+            }
+        }
+
+        foreach (LaravelPolar::listOrders(['checkout_id' => $checkout->id]) as $order) {
+            if ($this->ownsCheckoutRecord($order->customer->metadata)) {
+                PolarRecords::syncOrder($order, $this);
+                $synced = true;
+            }
+        }
+
+        return $synced;
+    }
+
+    /**
+     * @param  array<string, mixed>  $customerMetadata
+     */
+    private function ownsCheckoutRecord(array $customerMetadata): bool
+    {
+        $billable = PolarRecords::billableFor($customerMetadata);
+
+        try {
+            return $billable !== null
+                && $billable->getMorphClass() === $this->getMorphClass()
+                && (string) $billable->getKey() === (string) $this->getKey();
+        } catch (ClassMorphViolationException) {
+            return false;
+        }
     }
 
     /**
