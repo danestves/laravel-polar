@@ -14,5 +14,7 @@ enum RefundReason: string
     case ServiceDisruption = 'service_disruption';
     case SatisfactionGuarantee = 'satisfaction_guarantee';
     case DisputePrevention = 'dispute_prevention';
+    case TaxRefund = 'tax_refund';
+    case VatReverseChargeCorrection = 'vat_reverse_charge_correction';
     case Other = 'other';
 }

@@ -21,6 +21,7 @@ class WebhookBenefitGrantUpdatedPayload extends PolarData
 {
     public function __construct(
         public readonly CarbonImmutable $timestamp,
+        public readonly string $apiVersion,
         public readonly BenefitGrantWebhook $data,
         public readonly string $type = 'benefit_grant.updated',
     ) {}

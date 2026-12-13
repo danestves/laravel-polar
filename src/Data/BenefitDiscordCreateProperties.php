@@ -17,7 +17,10 @@ use Spatie\LaravelData\Mappers\SnakeCaseMapper;
 class BenefitDiscordCreateProperties extends PolarData
 {
     public function __construct(
-        public readonly string $guildToken,
+        /**
+         * The ID of the Discord server.
+         */
+        public readonly string $guildId,
         /**
          * The ID of the Discord role to grant.
          */

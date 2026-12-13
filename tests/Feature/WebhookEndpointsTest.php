@@ -4,11 +4,12 @@ namespace Tests\Feature;
 
 use Danestves\LaravelPolar\Data;
 use Danestves\LaravelPolar\Enums\WebhookFormat;
+use Danestves\LaravelPolar\Http\PolarClient;
 use Danestves\LaravelPolar\LaravelPolar;
 use Illuminate\Support\Facades\Http;
 
 it('lists webhook endpoints', function () {
-    fakePolarList('v1/webhooks/endpoints*', [polarFixture('WebhookEndpoint')]);
+    fakePolarList('v1/webhooks/endpoints*', [polarFixture('WebhookEndpoint', ['enabled' => true])]);
 
     $page = LaravelPolar::listWebhooks();
 
@@ -31,7 +32,16 @@ it('creates a webhook endpoint', function () {
     Http::assertSent(fn($request) => $request->method() === 'POST'
         && $request['url'] === 'https://example.com/webhook'
         && $request['format'] === 'raw'
-        && $request['events'] === ['order.created']);
+        && $request['events'] === ['order.created']
+        && $request['api_version'] === PolarClient::API_VERSION);
+});
+
+it('keeps an explicit webhook endpoint api version', function () {
+    fakePolar('v1/webhooks/endpoints', polarFixture('WebhookEndpoint', ['id' => 'wh_1']), 201);
+
+    LaravelPolar::createWebhook(['url' => 'https://example.com/webhook', 'format' => 'raw', 'events' => [], 'api_version' => '2026-04']);
+
+    Http::assertSent(fn($request) => $request['api_version'] === '2026-04');
 });
 
 it('gets, updates and rotates a webhook endpoint', function () {
@@ -68,7 +78,7 @@ it('deletes a webhook endpoint', function () {
 it('lists deliveries and redelivers an event', function () {
     Http::fake([
         polarUrl('v1/webhooks/deliveries*') => Http::response([
-            'items' => [polarFixture('WebhookDelivery')],
+            'items' => [polarFixture('WebhookDelivery', ['webhook_event' => ['type' => 'order.created']])],
             'pagination' => ['total_count' => 1, 'max_page' => 1],
         ]),
         polarUrl('v1/webhooks/events/evt_1/redeliver') => Http::response([], 202),

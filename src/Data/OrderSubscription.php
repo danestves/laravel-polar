@@ -127,6 +127,10 @@ class OrderSubscription extends PolarData
          */
         public readonly ?string $discountId,
         public readonly ?string $checkoutId,
+        /**
+         * The number of units for unit-based subscriptions. None for non-unit subscriptions.
+         */
+        public readonly ?int $units,
         public readonly ?CustomerCancellationReason $customerCancellationReason,
         public readonly ?string $customerCancellationComment,
         /**

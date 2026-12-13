@@ -22,7 +22,7 @@ it('lists disputes', function () {
 });
 
 it('gets a dispute', function () {
-    fakePolar('v1/disputes/dsp_1', polarFixture('Dispute', ['id' => 'dsp_1']));
+    fakePolar('v1/disputes/dsp_1', polarFixture('Dispute', ['id' => 'dsp_1', 'amount' => 1000]));
 
     $dispute = LaravelPolar::getDispute('dsp_1');
 

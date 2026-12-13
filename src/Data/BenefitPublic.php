@@ -7,50 +7,70 @@ declare(strict_types=1);
 namespace Danestves\LaravelPolar\Data;
 
 use Carbon\CarbonImmutable;
-use Danestves\LaravelPolar\Enums\BenefitType;
 use Danestves\LaravelPolar\Support\PolarData;
 use Spatie\LaravelData\Attributes\MapName;
+use Spatie\LaravelData\Attributes\PropertyForMorph;
+use Spatie\LaravelData\Contracts\PropertyMorphableData;
 use Spatie\LaravelData\Mappers\SnakeCaseMapper;
 
 #[MapName(SnakeCaseMapper::class)]
-class BenefitPublic extends PolarData
+abstract class BenefitPublic extends PolarData implements PropertyMorphableData
 {
-    public function __construct(
-        /**
-         * The ID of the benefit.
-         */
-        public readonly string $id,
-        /**
-         * Creation timestamp of the object.
-         */
-        public readonly CarbonImmutable $createdAt,
-        /**
-         * Last modification timestamp of the object.
-         */
-        public readonly ?CarbonImmutable $modifiedAt,
-        /**
-         * The type of the benefit.
-         */
-        public readonly BenefitType $type,
-        /**
-         * The description of the benefit.
-         */
-        public readonly string $description,
-        /**
-         * Whether the benefit is selectable when creating a product.
-         */
-        public readonly bool $selectable,
-        /**
-         * Whether the benefit is deletable.
-         */
-        public readonly bool $deletable,
-        /**
-         * Whether the benefit is deleted.
-         */
-        public readonly bool $isDeleted,
-        /**
-         * The ID of the organization owning the benefit.
-         */
-        public readonly string $organizationId,
-    ) {}
+    /**
+     * The ID of the benefit.
+     */
+    public string $id;
+
+    /**
+     * Creation timestamp of the object.
+     */
+    public CarbonImmutable $createdAt;
+
+    /**
+     * Last modification timestamp of the object.
+     */
+    public ?CarbonImmutable $modifiedAt;
+
+    #[PropertyForMorph]
+    public string $type;
+
+    /**
+     * The description of the benefit.
+     */
+    public string $description;
+
+    /**
+     * Whether the benefit is selectable when creating a product.
+     */
+    public bool $selectable;
+
+    /**
+     * Whether the benefit is deletable.
+     */
+    public bool $deletable;
+
+    /**
+     * Whether the benefit is deleted.
+     */
+    public bool $isDeleted;
+
+    /**
+     * The ID of the organization owning the benefit.
+     */
+    public string $organizationId;
+
+    public static function morph(array $properties): ?string
+    {
+        return match ($properties['type']) {
+            'custom' => BenefitCustomPublic::class,
+            'discord' => BenefitDiscordPublic::class,
+            'downloadables' => BenefitDownloadablesPublic::class,
+            'feature_flag' => BenefitFeatureFlagPublic::class,
+            'github_repository' => BenefitGitHubRepositoryPublic::class,
+            'license_keys' => BenefitLicenseKeysPublic::class,
+            'meter_credit' => BenefitMeterCreditPublic::class,
+            'slack_shared_channel' => BenefitSlackSharedChannelPublic::class,
+            default => null,
+        };
+    }
 }

@@ -985,13 +985,19 @@ class LaravelPolar
     /**
      * Create a webhook endpoint.
      *
+     * Without an explicit `api_version` the endpoint is pinned to the version the package's
+     * payload classes are generated against, instead of whatever Polar's Current is that day.
+     *
      * @param  Data\WebhookEndpointCreate|array<string, mixed>  $request
      *
      * @throws PolarApiError
      */
     public static function createWebhook(Data\WebhookEndpointCreate|array $request): Data\WebhookEndpoint
     {
-        return Data\WebhookEndpoint::from(self::client()->post('/v1/webhooks/endpoints', $request));
+        $body = $request instanceof Data\WebhookEndpointCreate ? $request->toArray() : $request;
+        $body['api_version'] ??= PolarClient::API_VERSION;
+
+        return Data\WebhookEndpoint::from(self::client()->post('/v1/webhooks/endpoints', $body));
     }
 
     /**

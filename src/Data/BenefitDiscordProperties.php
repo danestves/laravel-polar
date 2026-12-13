@@ -29,6 +29,5 @@ class BenefitDiscordProperties extends PolarData
          * Whether to kick the member from the Discord server on revocation.
          */
         public readonly bool $kickMember,
-        public readonly string $guildToken,
     ) {}
 }

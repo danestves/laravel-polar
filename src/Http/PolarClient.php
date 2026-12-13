@@ -28,7 +28,7 @@ class PolarClient
      * The Polar API version these data classes were generated against. Sent on every request
      * so a future default-version bump on Polar's side cannot silently reshape responses.
      */
-    public const API_VERSION = '2026-04';
+    public const API_VERSION = '2026-10';
 
     public function __construct(
         private readonly string $accessToken,

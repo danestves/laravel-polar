@@ -51,6 +51,7 @@ use Danestves\LaravelPolar\Events\SubscriptionUpdated;
 use Danestves\LaravelPolar\Events\WebhookHandled;
 use Danestves\LaravelPolar\Events\WebhookReceived;
 use Danestves\LaravelPolar\Exceptions\InvalidMetadataPayload;
+use Danestves\LaravelPolar\Http\PolarClient;
 use Danestves\LaravelPolar\LaravelPolar;
 use Danestves\LaravelPolar\Order as EloquentOrder;
 use Danestves\LaravelPolar\Subscription as EloquentSubscription;
@@ -59,6 +60,9 @@ use Spatie\WebhookClient\Jobs\ProcessWebhookJob;
 
 class ProcessWebhook extends ProcessWebhookJob
 {
+    // Deliveries recorded before Polar versioned webhooks carry no `api_version`.
+    private string $apiVersion = PolarClient::API_VERSION;
+
     public function handle(): void
     {
         $decoded = json_decode($this->webhookCall, true);
@@ -70,6 +74,7 @@ class ProcessWebhook extends ProcessWebhookJob
         $type = $payload['type'];
         $data = $payload['data'];
         $timestamp = $this->parseTimestamp($payload['timestamp'] ?? null);
+        $this->apiVersion = (string) ($payload['api_version'] ?? PolarClient::API_VERSION);
 
         WebhookReceived::dispatch($payload);
 
@@ -763,7 +768,7 @@ class ProcessWebhook extends ProcessWebhookJob
     /**
      * Build a typed webhook payload from the raw event.
      *
-     * Polar's webhook envelope is `{type, timestamp, data}`, which is exactly the shape of the
+     * Polar's webhook envelope is `{type, timestamp, api_version, data}`, which is exactly the shape of the
      * generated payload classes, so the whole event hydrates in one step.
      *
      * @template TPayload of \Spatie\LaravelData\Data
@@ -778,6 +783,7 @@ class ProcessWebhook extends ProcessWebhookJob
         return $payloadClass::from([
             'type' => $type,
             'timestamp' => $timestamp->format(\DateTimeInterface::ATOM),
+            'api_version' => $this->apiVersion,
             'data' => $data,
             ...$envelope,
         ]);
@@ -798,6 +804,7 @@ class ProcessWebhook extends ProcessWebhookJob
         return $payloadClass::from([
             'type' => $type,
             'timestamp' => $timestamp->format(\DateTimeInterface::ATOM),
+            'api_version' => $this->apiVersion,
             'data' => Data\BenefitGrantWebhook::resolve($data),
         ]);
     }

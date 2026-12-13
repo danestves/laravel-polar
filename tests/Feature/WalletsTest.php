@@ -19,7 +19,7 @@ it('lists the billable wallets through a customer session', function () {
     Http::fake([
         polarUrl('v1/customer-sessions/') => Http::response(polarFixture('CustomerSession', ['token' => 'cst_token']), 201),
         polarUrl('v1/customer-portal/wallets/') => Http::response([
-            'items' => [polarFixture('CustomerWallet', ['id' => 'wal_1'])],
+            'items' => [polarFixture('CustomerWallet', ['id' => 'wal_1', 'balance' => 5000])],
             'pagination' => ['total_count' => 1, 'max_page' => 1],
         ], 200),
     ]);

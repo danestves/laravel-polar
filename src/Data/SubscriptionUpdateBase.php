@@ -17,6 +17,22 @@ class SubscriptionUpdateBase extends PolarData implements SubscriptionUpdate
 {
     public function __construct(
         /**
+         * Key-value object allowing you to store additional information.
+         *
+         * The key must be a string with a maximum length of **40 characters**.
+         * The value must be either:
+         *
+         * * A string with a maximum length of **500 characters**
+         * * An integer
+         * * A floating-point number
+         * * A boolean
+         *
+         * You can store up to **50 key-value pairs**.
+         *
+         * @var array<string, mixed>|null
+         */
+        public readonly ?array $metadata = null,
+        /**
          * Update subscription to another product.
          */
         public readonly ?string $productId = null,
@@ -32,7 +48,8 @@ class SubscriptionUpdateBase extends PolarData implements SubscriptionUpdate
         public readonly ?string $discountId = null,
         /**
          * Set or extend the trial period of the subscription. If set to `now`, the trial will end
-         * immediately.
+         * immediately and the first billing cycle will be charged synchronously. The subscription
+         * remains trialing if the payment fails.
          *
          * @var CarbonImmutable|string|null
          */

@@ -88,6 +88,13 @@ class CheckoutLink extends PolarData
          */
         public readonly ?int $seats,
         /**
+         * Preconfigured number of units for unit-based pricing. When set, checkout sessions created
+         * from this link are locked to this number of units and the customer won't be able to change
+         * it. All products on the link must use unit-based pricing and allow this number of units. If
+         * the products no longer accommodate this value when the link is opened, it'll be ignored.
+         */
+        public readonly ?int $units,
+        /**
          * The organization ID.
          */
         public readonly string $organizationId,

@@ -2,6 +2,7 @@
 
 namespace Danestves\LaravelPolar\Testing;
 
+use Danestves\LaravelPolar\Http\PolarClient;
 use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Http;
 use InvalidArgumentException;
@@ -25,7 +26,7 @@ class WebhookFactory
      *
      * @param  array<string, mixed>  $data
      * @return array{
-     *     payload: array{type: string, data: array<string, mixed>, timestamp: string},
+     *     payload: array{type: string, data: array<string, mixed>, timestamp: string, api_version: string},
      *     headers: array{webhook-id: string, webhook-timestamp: string, webhook-signature: string},
      *     body: string
      * }
@@ -44,6 +45,7 @@ class WebhookFactory
             'type' => $type,
             'data' => $data,
             'timestamp' => gmdate('Y-m-d\TH:i:s.000000\Z', $timestamp),
+            'api_version' => PolarClient::API_VERSION,
         ];
 
         $body = json_encode($payload);

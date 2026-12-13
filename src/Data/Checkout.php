@@ -80,6 +80,18 @@ class Checkout extends PolarData
          */
         public readonly int $amount,
         /**
+         * Predefined number of units (works with unit-based pricing only)
+         */
+        public readonly ?int $units,
+        /**
+         * Minimum number of units (works with unit-based pricing only)
+         */
+        public readonly ?int $minUnits,
+        /**
+         * Maximum number of units (works with unit-based pricing only)
+         */
+        public readonly ?int $maxUnits,
+        /**
          * Discount amount in cents.
          */
         public readonly int $discountAmount,

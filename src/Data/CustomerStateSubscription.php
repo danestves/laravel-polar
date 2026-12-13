@@ -90,6 +90,14 @@ class CustomerStateSubscription extends PolarData
          */
         public readonly ?string $discountId,
         /**
+         * The number of seats for seat-based subscriptions. None for non-seat subscriptions.
+         */
+        public readonly ?int $seats,
+        /**
+         * The number of units for unit-based subscriptions. None for non-unit subscriptions.
+         */
+        public readonly ?int $units,
+        /**
          * List of meters associated with the subscription.
          *
          * @var list<CustomerStateSubscriptionMeter>
